@@ -1,0 +1,108 @@
+/*create table aluno_graduacao
+(
+	codigo integer not null,
+	foreign key (codigo) references aluno (codigo)
+	on update cascade
+	on delete cascade,
+	ano_ingresso integer
+)
+create table aluno_pos_graduacao
+(
+	codigo integer not null,
+	foreign key (codigo) references aluno (codigo)
+	on update cascade
+	on delete cascade,
+	formacao varchar(255),
+	codigo_professor integer,
+	foreign key (codigo_professor) references professor (codigo)
+	on delete cascade
+	on update cascade
+)
+
+create table cursa 
+(
+	codigo_disciplina integer,
+	foreign key (codigo_disciplina) references disciplina (codigo)
+	on update cascade
+	on delete cascade,
+	codigo_aluno integer,
+	foreign key (codigo_aluno) references aluno (codigo)
+	on update cascade
+	on delete cascade,
+	media integer,
+	frequencia integer
+)*/
+
+/*select * from aluno;*/
+
+/*insert into departamento (nome)
+values ('nome de alguem')*/
+
+/*add registro_academico integer not null;
+
+insert into professor (nome, codigo_departamento)
+values ('alan', '1');
+insert into professor (nome, codigo_departamento)
+values ('paula', '1');
+insert into professor (nome, codigo_departamento)
+values ('camila', '2');
+insert into professor (nome, codigo_departamento)
+values ('sergio', '1');
+
+
+insert into disciplina (nome, ementa, coddepto, codprofessor)
+values ('programação I', 'variáveis, expressões, condicionais e laço de repetição', '1', '1' );
+
+insert into disciplina (nome, ementa, coddepto, codprofessor)
+values ('programação II', 'algoritmos de busca e ordenação', '1', '2' );
+
+insert into disciplina (nome, ementa, coddepto, codprofessor)
+values ('introdução a administração', 'conceitos iniciais de ADM', '2', '3' );
+
+insert into aluno (nome, endereco)
+values ('joão', 'rua da lapa, 500');
+insert into aluno (nome, endereco)
+values ('rosane', 'av jk, 1590');
+insert into aluno (nome, endereco)
+values ('aline', 'rua 2, 20');
+
+insert into aluno_graduacao (codigo, ano_ingresso)
+values ('1', '2021');
+insert into aluno_graduacao (codigo, ano_ingresso)
+values ('2', '2019');
+insert into aluno_pos_graduacao (codigo, formacao, codigo_professor)
+values ('3','ciência da computação', '1');*/
+
+/*update aluno set endereco='rua sergipe, 150';
+where nome= 'joão'*/ /* --> sem um 'where', ele atualiza tudo que se encontra na table 'alunos'*/
+
+/*delete from cursa
+where codigo_aluno=1;*/
+
+/*select ('joão') from aluno;*/  /* --> o comando '*' dentro de select siginifica 'all'*/
+
+/*select nome from professor
+where codigo_departamento in (1,2,3);*/
+
+/*select * from aluno_graduacao
+where ano_ingresso < 2021;*/
+
+/*select count(*) from professor /* --> no caso, count retorna a quantidade de determinado local*/
+where codigo_departamento=1;*/  /* --> retorna a quantidade de dados com o codigo '1'*/
+
+/*select count(*)from departamento;*/
+
+/*select * from aluno where nome like '%a%'*/ /* em 'like', ele puxa o valor chave dependendo de onde o '%' está: %antes de depois% == tudo com a */
+
+/* --> em banco de dados, no caso, quanto mais específico for a busca, melhor */
+
+/*select * from aluno order by nome;*/ /* --> 'asc' é o padrão (ascendente), também existe 'desc' (descendente)*/
+
+/*select distinct (codigo_departamento) from professor; */
+
+/*select * from departamento where codigo in (select distinct (codigo_departamento) from professor);*/ /*  --> o que está dentro do parentese funcina como uma passagem de parâmetro, eu acho */
+
+/*select * from disciplina
+join professor on (professor.codigo = codigo_departamento)*/
+
+/* select nome, codigo from professor; */
